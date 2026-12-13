@@ -1,0 +1,54 @@
+# This file tells GitHub to build and publish the site automatically.
+# It runs every time you push to the main branch.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Also adds a "Run workflow" button in the Actions tab.
+  workflow_dispatch:
+
+# Permissions the job needs to publish to Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# If you push twice quickly, only the newest deploy finishes.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  # Job 1: build the site into the "out" folder.
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Download your repo's code.
+      - uses: actions/checkout@v4
+
+      # Install Node.js (same major idea as on your computer).
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Install packages from package-lock.json, then build.
+      - run: npm ci
+      - run: npm run build
+
+      # Upload the "out" folder so the next job can publish it.
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  # Job 2: publish the uploaded files to GitHub Pages.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
