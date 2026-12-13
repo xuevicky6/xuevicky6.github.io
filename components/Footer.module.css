@@ -1,0 +1,15 @@
+.footer {
+  background: var(--stone);
+  padding: var(--space-3) 0;
+}
+
+.inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Moss is too faint on Stone, so footer text uses Forest instead. */
+.footer .label {
+  color: var(--forest);
+}

@@ -2,6 +2,8 @@
 // and import the global CSS once.
 import { Cormorant_Garamond, DM_Sans } from 'next/font/google';
 import './globals.css';
+import Nav from '../components/Nav';
+import Footer from '../components/Footer';
 
 // Headline font. "variable" creates a CSS variable we use in globals.css.
 const serif = Cormorant_Garamond({
@@ -26,7 +28,12 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
-      <body>{children}</body>
+      <body>
+        {/* Nav and Footer live here so they appear on every page. */}
+        <Nav />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }
