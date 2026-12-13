@@ -1,0 +1,128 @@
+/* ==========================================================
+   globals.css: design tokens + base styles for the whole site.
+   Everything else uses these variables instead of raw values.
+   ========================================================== */
+
+:root {
+  /* ---- Color (from the style guide; no other colors allowed) ---- */
+  --paper: #F6F6EE;        /* page background */
+  --stone: #D8DACA;        /* cards, footer, alternate sections */
+  --sage: #A9B8A0;         /* borders, tags, buttons on dark sections */
+  --indigo-mist: #A3A8CC;  /* main accent: buttons, link underlines */
+  --moss: #5E6650;         /* secondary text, labels (not on Stone) */
+  --forest: #2F3A2B;       /* primary text */
+  --deep-indigo: #3A3F63;  /* dark sections, with Paper text */
+
+  /* ---- Type ---- */
+  --font-serif: var(--font-serif-loaded), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-sans-loaded), "DM Sans", system-ui, sans-serif;
+
+  /* ---- Space (8px scale) ---- */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 48px;
+  --space-5: 96px;
+  --space-6: 160px;
+
+  /* ---- Shape and motion ---- */
+  --radius: 8px;
+  --radius-pill: 999px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow: 0 1px 2px rgba(47, 58, 43, 0.12); /* paper resting on paper */
+  --max-width: 1100px;
+}
+
+/* Make width/height include padding and borders: easier to reason about. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--forest);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+/* Headlines use the serif, light weight, in sentence case. */
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--forest);
+}
+
+/* Hero headline: fluid size, 56px on phones up to 96px on desktop. */
+h1 {
+  font-size: clamp(56px, 8vw, 96px);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(36px, 4vw, 48px);
+  line-height: 1.15;
+}
+
+h3 {
+  font-size: clamp(24px, 2.5vw, 28px);
+  line-height: 1.25;
+}
+
+p {
+  margin: 0;
+  max-width: 65ch; /* keeps lines a comfortable reading length */
+}
+
+/* Links: Forest text with a thin Indigo mist underline that thickens on hover. */
+a {
+  color: var(--forest);
+  text-decoration: underline;
+  text-decoration-color: var(--indigo-mist);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-thickness 300ms var(--ease);
+}
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+/* Small uppercase caption style. Add class="label" to any element. */
+.label {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--moss);
+}
+
+/* Centered content column used inside every section. */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-3);   /* 24px on phones */
+}
+@media (min-width: 768px) {
+  .container {
+    padding: 0 var(--space-4); /* 48px on desktop */
+  }
+}
+
+/* Respect people who ask their device for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
