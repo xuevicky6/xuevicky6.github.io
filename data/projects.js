@@ -27,6 +27,7 @@ export const projects = [
     pageTitle: 'Sleep Cycle App Prototype',
     category: 'UX/UI',
     thumb: '/images/sleep-cycle.png',
+    thumbRatio: '1 / 2', // same shape as the other phone cards
     thumbAlt:
       'Sleep Cycle app welcome screen with the tagline "Track, rest, & wake up feeling refreshed" and Log in and Sign up buttons',
     description:
@@ -159,6 +160,7 @@ export const projects = [
     pageTitle: 'Bai Wei Eats Website Mockup',
     category: 'UX/UI',
     thumb: '/images/bai-wei-eats.png',
+    thumbRatio: '1 / 2', // same shape as the other phone cards
     thumbAlt:
       'Bai Wei Eats app home screen showing four noodle kit flavors under the heading "Taste the tradition"',
     description:
@@ -230,6 +232,7 @@ export const projects = [
     pageTitle: 'Bubble Game',
     category: 'Games',
     thumb: '/images/bubble-game.png',
+    thumbRatio: '1 / 2', // same shape as the other phone cards
     thumbAlt:
       'Bubble Game on a phone, with shiny soap bubbles floating over a soft green background',
     description:

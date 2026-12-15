@@ -37,10 +37,7 @@ export default function Projects() {
     <section id="projects" className={styles.section}>
       <div className="container">
         <FadeIn>
-          <p className="label" style={{ color: 'var(--forest)' }}>Projects</p>
-          <h2 className={styles.heading}>
-            I make a mix of UX, web design, and interactive projects.
-          </h2>
+          <h2 className={styles.heading}>Projects</h2>
         </FadeIn>
 
         {/* Filter chips */}
@@ -56,7 +53,7 @@ export default function Projects() {
           ))}
         </div>
 
-        {/* The grid: CSS columns make the staggered 3-column look */}
+        {/* The grid: CSS grid puts 3 cards per row */}
         <div className={styles.grid}>
           {/* Empty category: show "Coming soon" placeholder cards instead */}
           {visible.length === 0 &&
