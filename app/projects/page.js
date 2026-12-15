@@ -1,9 +1,14 @@
 // A folder inside "app" becomes a URL: app/projects/page.js -> /projects
-// This is an empty page for now; we'll fill it in later.
-export default function Projects() {
+// This page reuses the same Projects section as the homepage.
+import Projects from '../../components/Projects';
+
+// The title shown in the browser tab.
+export const metadata = { title: 'Projects | Vicky Xue' };
+
+export default function ProjectsPage() {
   return (
-    <main id="top" className="container" style={{ padding: '96px 48px' }}>
-      <h1>Projects</h1>
+    <main id="top">
+      <Projects />
     </main>
   );
 }

@@ -1,0 +1,54 @@
+.section {
+  background: var(--stone);
+  padding: var(--space-5) 0;
+}
+
+.heading {
+  max-width: 18ch;
+  margin-top: var(--space-1);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: var(--space-3) 0 var(--space-4);
+}
+
+/* Pill-shaped chip with a thin Sage outline */
+.chip {
+  padding: 8px 16px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--forest);
+  background: transparent;
+  border: 1px solid var(--sage);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background 300ms var(--ease);
+}
+.chip:hover {
+  background: var(--paper);
+}
+/* The selected chip is filled with Sage */
+.active {
+  background: var(--sage);
+}
+
+/* CSS columns: 1 on phones, 2 on tablets, 3 on desktop */
+.grid {
+  columns: 1;
+  column-gap: var(--space-3);
+}
+@media (min-width: 600px) {
+  .grid { columns: 2; }
+}
+@media (min-width: 900px) {
+  .grid { columns: 3; }
+}
+
+/* Stop a card from splitting across two columns; add space below it */
+.item {
+  break-inside: avoid;
+  margin-bottom: var(--space-3);
+}

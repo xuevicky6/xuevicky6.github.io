@@ -1,0 +1,90 @@
+.card {
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  /* Hover: a small 2px lift, nothing flashy. */
+  transition: transform 300ms var(--ease);
+}
+.card:hover {
+  transform: translateY(-2px);
+}
+
+/* The link around the card: no underline, keeps the card's own colors */
+.link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.imgWrap {
+  position: relative;   /* so the hover text can sit on top of the picture */
+  overflow: hidden;
+}
+
+/* The image fills the top of the card at its natural height, so
+   differently shaped images give the staggered look automatically. */
+.img {
+  transition: transform 400ms var(--ease);
+}
+.img img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cropped img {
+  height: 100%;
+  object-fit: cover;   /* fill the chosen shape and crop the rest */
+}
+
+/* The hover description: covers the picture with soft Paper and Forest text */
+.desc {
+  position: absolute;
+  inset: 0;
+  max-width: none;
+  margin: 0;
+  padding: var(--space-3);
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  line-height: 1.5;
+  background: color-mix(in srgb, var(--paper) 93%, transparent);
+  opacity: 0;
+  transition: opacity 300ms var(--ease);
+  pointer-events: none;
+}
+.link:hover .desc,
+.link:focus-visible .desc {
+  opacity: 1;
+}
+/* On touch screens there's no hover, so skip it (the text is on the project page) */
+@media (hover: none) {
+  .desc {
+    display: none;
+  }
+}
+
+.card:hover .img {
+  transform: scale(1.03);   /* gentle image zoom */
+}
+
+.body {
+  padding: var(--space-2) var(--space-3) var(--space-3);
+}
+
+.meta {
+  margin-top: var(--space-1);
+}
+
+/* "Coming soon" placeholder: a quiet Moss block with Paper text. */
+.soon {
+  display: grid;
+  place-items: center;
+  background: var(--moss);
+  color: var(--paper);
+  font-size: 14px;
+}
+.tall   { aspect-ratio: 3 / 4; }
+.medium { aspect-ratio: 1 / 1; }
+.short  { aspect-ratio: 4 / 3; }

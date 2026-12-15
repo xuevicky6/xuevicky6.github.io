@@ -5,11 +5,12 @@ import './globals.css';
 import Nav from '../components/Nav';
 import Footer from '../components/Footer';
 
-// Headline font. "variable" creates a CSS variable we use in globals.css.
-const serif = Cormorant_Garamond({
+// Headline font: an elegant serif.
+// "variable" creates a CSS variable we use in globals.css.
+const heading = Cormorant_Garamond({
   subsets: ['latin'],
   weight: ['300', '400'],
-  variable: '--font-serif-loaded',
+  variable: '--font-heading-loaded',
 });
 
 // Body and label font.
@@ -22,12 +23,20 @@ const sans = DM_Sans({
 // Shown in the browser tab and used by search engines.
 export const metadata = {
   title: 'Vicky Xue | UX Design Portfolio',
-  description: 'UX design portfolio of Vicky Xue.',
+  description:
+    'Portfolio of Vicky Xue, a CS + Design student at Northeastern. UX, web design, and interactive projects.',
+  // These control how the link looks when you paste it into a message or post.
+  openGraph: {
+    title: 'Vicky Xue | UX Design Portfolio',
+    description:
+      'Portfolio of Vicky Xue, a CS + Design student at Northeastern. UX, web design, and interactive projects.',
+    type: 'website',
+  },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" className={`${heading.variable} ${sans.variable}`}>
       <body>
         {/* Nav and Footer live here so they appear on every page. */}
         <Nav />

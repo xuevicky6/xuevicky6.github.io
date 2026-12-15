@@ -1,15 +1,17 @@
 // page.js is the homepage (the "/" route).
-// Nav and Footer come from layout.js. We'll add the real sections next.
-import FadeIn from '../components/FadeIn';
+// Nav and Footer come from layout.js. Each section is its own component.
+import Hero from '../components/Hero';
+import About from '../components/About';
+import Projects from '../components/Projects';
+import Contact from '../components/Contact';
 
 export default function Home() {
   return (
-    <main id="top" className="container" style={{ padding: '96px 48px' }}>
-      {/* Temporary test content so you can see FadeIn work */}
-      <FadeIn>
-        <p className="label">Setup check</p>
-        <h1>Hello, I&apos;m Vicky.</h1>
-      </FadeIn>
+    <main id="top">
+      <Hero />
+      <About />
+      <Projects />
+      <Contact />
     </main>
   );
 }

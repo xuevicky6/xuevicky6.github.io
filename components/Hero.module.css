@@ -1,0 +1,64 @@
+/* Light Stone background with Forest text. */
+.hero {
+  background: var(--stone);
+  color: var(--forest);
+  padding: var(--space-5) 0;
+}
+
+/* The inner box is the positioning parent for the bee on desktop. */
+.inner {
+  position: relative;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+/* ---------- The bee ---------- */
+
+/* On phones the bee sits below the buttons. */
+.beeWrap {
+  margin-top: var(--space-4);
+}
+
+/* On desktop it floats in the empty space on the right,
+   with its dashed trail curling back toward the name. */
+@media (min-width: 768px) {
+  .beeWrap {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 420px;
+    margin-top: 0;
+    transform: translateY(-50%);
+  }
+}
+
+/* A slow, tiny float up and down. Turned off for reduced motion
+   (see globals.css). */
+.bee {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(-6px); }
+  50%      { transform: translateY(6px); }
+}
+
+/* The drawing has lots of empty space around the bee, so crop in:
+   a 2:1 window (overflow hidden) with the image enlarged and shifted
+   so the bee and its trail fill it. */
+.crop {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+}
+.crop img {
+  position: absolute;
+  width: 143%;
+  height: auto;
+  left: -21%;
+  top: -57%;
+}

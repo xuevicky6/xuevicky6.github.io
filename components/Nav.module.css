@@ -11,7 +11,8 @@
 }
 
 .logo {
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
+  font-weight: 400;
   font-size: 24px;
   text-decoration: none;       /* no underline on the name */
 }
@@ -28,4 +29,14 @@
 }
 .links a:hover {
   color: var(--forest);
+}
+
+/* On very small phones, tighten the spacing so everything fits on one line. */
+@media (max-width: 420px) {
+  .links {
+    gap: var(--space-2);
+  }
+  .logo {
+    font-size: 20px;
+  }
 }

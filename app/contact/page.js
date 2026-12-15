@@ -1,9 +1,14 @@
 // app/contact/page.js -> /contact
-// Empty for now; we'll fill it in later.
-export default function Contact() {
+// Reuses the same Contact section as the homepage.
+import Contact from '../../components/Contact';
+
+// The title shown in the browser tab.
+export const metadata = { title: 'Contact | Vicky Xue' };
+
+export default function ContactPage() {
   return (
-    <main id="top" className="container" style={{ padding: '96px 48px' }}>
-      <h1>Contact</h1>
+    <main id="top">
+      <Contact />
     </main>
   );
 }

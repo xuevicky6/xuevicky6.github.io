@@ -7,7 +7,7 @@ export default function Nav() {
   return (
     <header className={styles.nav}>
       <div className={`container ${styles.inner}`}>
-        {/* Your name, in the serif font */}
+        {/* Your name, in the heading font */}
         <Link href="/" className={styles.logo}>Vicky Xue</Link>
 
         {/* Each href is the address of a page on the site */}

@@ -1,0 +1,81 @@
+.about {
+  background: var(--paper);
+  padding: var(--space-5) 0;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .inner {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* The photo area. position: relative lets the cards inside be placed
+   exactly where we want. aspect-ratio keeps its shape as it resizes. */
+.photos {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  aspect-ratio: 1 / 1;
+}
+
+/* A "printed photo": Paper border around the image, with a thin Sage edge. */
+.frame {
+  position: absolute;
+  padding: 12px;
+  background: var(--paper);
+  border: 1px solid var(--sage);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+/* Big card: top left, tilted left */
+.large {
+  z-index: 1;   /* sits above the back card */
+  top: 0;
+  left: 0;
+  width: 68%;
+  transform: rotate(-3deg);
+}
+
+/* The empty card behind the portrait: Stone with a Sage edge, peeking
+   out to the right and tilted the opposite way. */
+.back {
+  position: absolute;
+  top: 4%;
+  left: 24%;
+  width: 68%;
+  aspect-ratio: 3 / 4;
+  background: var(--stone);
+  border: 1px solid var(--sage);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transform: rotate(6deg);
+}
+
+/* Washi tape stuck across the top edge of the photo.
+   position: absolute places it relative to .frame. */
+.frame .tape {
+  position: absolute;
+  top: -36px;
+  left: 50%;
+  width: 60%;
+  transform: translateX(-50%) rotate(-4deg);
+  border-radius: 0;
+}
+
+.intro {
+  margin-top: var(--space-2);
+}

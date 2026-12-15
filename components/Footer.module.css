@@ -1,5 +1,6 @@
 .footer {
   background: var(--stone);
+  border-top: 1px solid var(--sage);
   padding: var(--space-3) 0;
 }
 

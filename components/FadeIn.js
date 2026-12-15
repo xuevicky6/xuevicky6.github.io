@@ -12,11 +12,6 @@ export default function FadeIn({ children, delay = 0, className }) {
   // true if the visitor asked their device for less motion
   const reduceMotion = useReducedMotion();
 
-  // For those visitors, skip the animation and just show the content.
-  if (reduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
       className={className}
@@ -24,9 +19,12 @@ export default function FadeIn({ children, delay = 0, className }) {
       whileInView={{ opacity: 1, y: 0 }}     // end: visible, in place
       viewport={{ once: true, margin: '-60px' }} // play once, just after entering view
       transition={{
-        duration: 0.8,                        // slow: 800ms
+        // For people who prefer reduced motion the duration is 0, so the
+        // content just appears with no animation. (We keep the same element
+        // either way so the page always renders the same on first load.)
+        duration: reduceMotion ? 0 : 0.8,     // slow: 800ms
         ease: [0.22, 1, 0.36, 1],             // the style guide's easing
-        delay,
+        delay: reduceMotion ? 0 : delay,
       }}
     >
       {children}
