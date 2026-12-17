@@ -1,8 +1,22 @@
 /* Light Stone background with Forest text. */
 .hero {
   background: var(--stone);
-  color: var(--forest);
-  padding: var(--space-5) 0;
+  color: var(--brown);
+  padding: var(--space-5) 0 calc(var(--space-5) + 32px);  /* extra room for the wave */
+  position: relative;
+}
+
+/* Wavy bottom edge: an SVG filled with the next section's color (Paper). */
+.wave {
+  position: absolute;
+  left: 0;
+  bottom: -1px;   /* overlap by 1px so no hairline gap shows */
+  width: 100%;
+  height: 56px;
+  display: block;
+}
+.wave path {
+  fill: var(--paper);
 }
 
 /* The inner box is the positioning parent for the bee on desktop. */
@@ -55,10 +69,15 @@
   aspect-ratio: 2 / 1;
   overflow: hidden;
 }
-.crop img {
+/* The picture is used as a stencil (mask) and filled with brown,
+   so the bee changes color without editing the image file. */
+.beeArt {
   position: absolute;
   width: 143%;
-  height: auto;
+  aspect-ratio: 1 / 1;
   left: -21%;
   top: -57%;
+  background: var(--brown);
+  -webkit-mask: url('/images/bee.png') center / 100% 100% no-repeat;
+  mask: url('/images/bee.png') center / 100% 100% no-repeat;
 }

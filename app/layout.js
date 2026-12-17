@@ -1,22 +1,22 @@
 // layout.js wraps EVERY page on the site. It's where we load fonts
 // and import the global CSS once.
-import { Cormorant_Garamond, DM_Sans } from 'next/font/google';
+import { Playfair_Display, Lato } from 'next/font/google';
 import './globals.css';
 import Nav from '../components/Nav';
 import Footer from '../components/Footer';
 
-// Headline font: an elegant serif.
+// Headline font: a bold, high-contrast serif (like the reference).
 // "variable" creates a CSS variable we use in globals.css.
-const heading = Cormorant_Garamond({
+const heading = Playfair_Display({
   subsets: ['latin'],
-  weight: ['300', '400'],
+  weight: ['400', '500', '700'],
   variable: '--font-heading-loaded',
 });
 
-// Body and label font.
-const sans = DM_Sans({
+// Body, nav and label font: a clean, friendly sans.
+const sans = Lato({
   subsets: ['latin'],
-  weight: ['400', '500'],
+  weight: ['300', '400', '700'],
   variable: '--font-sans-loaded',
 });
 

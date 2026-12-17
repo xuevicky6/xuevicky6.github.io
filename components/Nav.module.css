@@ -1,7 +1,9 @@
 /* CSS modules: these class names only apply inside Nav.js. */
 
 .nav {
-  padding: var(--space-3) 0;   /* transparent, no heavy bar */
+  padding: var(--space-3) 0;
+  background: var(--brown);    /* dark brown bar */
+  color: var(--cream);
 }
 
 .inner {
@@ -14,6 +16,7 @@
   font-family: var(--font-heading);
   font-weight: 400;
   font-size: 24px;
+  color: var(--cream);
   text-decoration: none;       /* no underline on the name */
 }
 
@@ -24,11 +27,12 @@
 
 /* Nav links: no underline until hovered. */
 .links a {
+  color: var(--cream);
   text-decoration: none;
   transition: color 300ms var(--ease);
 }
 .links a:hover {
-  color: var(--forest);
+  color: var(--sage);   /* soft green on hover */
 }
 
 /* On very small phones, tighten the spacing so everything fits on one line. */

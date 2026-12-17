@@ -7,7 +7,7 @@
 .back {
   display: inline-block;
   margin-bottom: var(--space-3);
-  color: var(--forest);
+  color: var(--brown);
   text-decoration: none;
 }
 .back:hover {
@@ -36,7 +36,7 @@
   border-top: 1px solid var(--sage);
 }
 .details dt {
-  color: var(--forest);
+  color: var(--brown);
 }
 .details dd {
   margin: 0;

@@ -8,7 +8,7 @@ export const metadata = { title: 'Projects | Vicky Xue' };
 export default function ProjectsPage() {
   return (
     <main id="top">
-      <Projects />
+      <Projects wavyTop={false} />
     </main>
   );
 }

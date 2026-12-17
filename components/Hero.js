@@ -29,17 +29,22 @@ export default function Hero() {
         <FadeIn delay={0.2} className={styles.beeWrap}>
           <div className={styles.bee}>
             <div className={styles.crop}>
-              <img
-                src="/images/bee.png"
-                alt="Illustration of a small bee flying along a dashed trail"
-                width="600"
-                height="600"
+              {/* The bee is a mask: the drawing's shape filled with brown (see CSS) */}
+              <div
+                className={styles.beeArt}
+                role="img"
+                aria-label="Illustration of a small bee flying along a dashed trail"
               />
             </div>
           </div>
         </FadeIn>
 
       </div>
+
+      {/* The wavy bottom edge (decorative) */}
+      <svg className={styles.wave} viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 28 C240 -8 480 -8 720 28 S1200 64 1440 28 V56 H0 Z" />
+      </svg>
     </section>
   );
 }

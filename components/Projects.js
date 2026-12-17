@@ -21,7 +21,8 @@ const filters = ['Everything', 'UX/UI', 'Games', 'Web', 'Digital art'];
 // shapes so the grid still looks staggered. Delete this once you have work.
 const comingSoon = [{ ratio: 'tall' }, { ratio: 'medium' }, { ratio: 'short' }];
 
-export default function Projects() {
+// wavyTop / wavyBottom turn the rippled edges on or off for this section.
+export default function Projects({ wavyTop = true, wavyBottom = true }) {
   // active remembers which filter is selected
   const [active, setActive] = useState('Everything');
 
@@ -34,7 +35,10 @@ export default function Projects() {
   }
 
   return (
-    <section id="projects" className={styles.section}>
+    <section
+      id="projects"
+      className={`${styles.section} ${wavyTop ? 'wavy-top' : ''} ${wavyBottom ? 'wavy-bottom' : ''}`}
+    >
       <div className="container">
         <FadeIn>
           <h2 className={styles.heading}>Projects</h2>

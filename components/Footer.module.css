@@ -1,7 +1,7 @@
 .footer {
-  background: var(--stone);
-  border-top: 1px solid var(--sage);
-  padding: var(--space-3) 0;
+  background: var(--brown);
+  color: var(--cream);
+  padding: var(--space-4) 0 var(--space-3);
 }
 
 .inner {
@@ -10,7 +10,10 @@
   align-items: center;
 }
 
-/* Moss is too faint on Stone, so footer text uses Forest instead. */
-.footer .label {
-  color: var(--forest);
+/* Cream text on the brown band */
+.footer :global(.label) {
+  color: var(--cream);
+}
+.footer a:global(.label) {
+  text-decoration-color: var(--cream);
 }

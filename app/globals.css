@@ -5,15 +5,22 @@
 
 :root {
   /* ---- Color (from the style guide; no other colors allowed) ---- */
-  --paper: #F6F6EE;        /* page background */
+  --paper: #F7F1E3;        /* page background (creamy) */
   --stone: #D8DACA;        /* cards, footer, alternate sections */
   --sage: #A9B8A0;         /* borders, tags, buttons on dark sections */
   --moss: #5E6650;         /* secondary text, labels (not on Stone) */
   --forest: #2F3A2B;       /* primary text */
 
+  /* ---- New warm colors (added from the new reference; green stays) ---- */
+  --brown: #3A3022;        /* dark brown: nav bar, main buttons, headlines */
+  --brown-soft: #6B5D45;   /* lighter brown for secondary text */
+  --tan: #DDD3BC;          /* warm hero / section background */
+  --tan-deep: #C9BEA0;     /* wave shapes, borders on tan */
+  --cream: #F3ECDC;        /* text on brown, cards on tan */
+
   /* ---- Type ---- */
-  --font-heading: var(--font-heading-loaded), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-sans-loaded), "DM Sans", system-ui, sans-serif;
+  --font-heading: var(--font-heading-loaded), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-sans-loaded), "Lato", system-ui, sans-serif;
 
   /* ---- Space (8px scale) ---- */
   --space-1: 8px;
@@ -27,7 +34,7 @@
   --radius: 8px;
   --radius-pill: 999px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow: 0 1px 2px rgba(47, 58, 43, 0.12); /* paper resting on paper */
+  --shadow: 0 1px 2px rgba(58, 48, 34, 0.14); /* paper resting on paper */
   --max-width: 1100px;
 }
 
@@ -45,13 +52,13 @@ body {
   min-height: 100vh;
   margin: 0;
   background: var(--paper);
-  color: var(--forest);
+  color: var(--brown);
   font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.65;
 }
 
-/* Headlines use Cormorant Garamond (serif), in sentence case. */
+/* Headlines use Playfair Display (bold serif), in sentence case. */
 /* The page content grows to fill the space between nav and footer. */
 body > main {
   flex: 1;
@@ -62,14 +69,14 @@ h2,
 h3 {
   margin: 0;
   font-family: var(--font-heading);
-  font-weight: 400;
-  color: var(--forest);
+  font-weight: 500;
+  color: var(--brown);   /* headings are dark brown */
 }
 
 /* Hero headline: fluid size, 56px on phones up to 96px on desktop. */
 h1 {
   font-size: clamp(56px, 8vw, 96px);
-  font-weight: 300;
+  font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.02em;
 }
@@ -91,7 +98,7 @@ p {
 
 /* Links: Forest text with a thin Sage underline that thickens on hover. */
 a {
-  color: var(--forest);
+  color: var(--brown);
   text-decoration: underline;
   text-decoration-color: var(--sage);
   text-decoration-thickness: 1px;
@@ -109,7 +116,7 @@ a:hover {
   line-height: 1.4;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--moss);
+  color: var(--brown-soft);
 }
 
 /* Centered content column used inside every section. */
@@ -136,47 +143,81 @@ a:hover {
 
 /* ---------- Buttons (used in Hero and Contact) ---------- */
 
-/* Primary: Sage fill, Forest text, pill shape. */
+/* Primary: dark brown fill, cream text, pill shape. */
 .button {
   display: inline-flex;     /* lets an icon sit beside the text */
   align-items: center;
   gap: var(--space-1);
   padding: 14px 28px;
   font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--forest);
-  background: var(--sage);
-  border: 1px solid var(--sage);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--cream);
+  background: var(--brown);
+  border: 1.5px solid var(--brown);
   border-radius: var(--radius-pill);
   text-decoration: none;
   cursor: pointer;
   /* hover: soft color change and a 2px lift */
   transition: background 300ms var(--ease), border-color 300ms var(--ease),
-    transform 300ms var(--ease);
+    color 300ms var(--ease), transform 300ms var(--ease);
 }
 .button:hover {
-  background: var(--stone);
-  border-color: var(--stone);
+  background: var(--brown-soft);
+  border-color: var(--brown-soft);
   transform: translateY(-2px);
 }
 
-/* Secondary: no fill, thin Forest outline. Hover fills with Stone. */
+/* Secondary: no fill, brown outline. Hover fills with cream. */
 .button-outline {
+  color: var(--brown);
   background: transparent;
-  border-color: var(--forest);
+  border-color: var(--brown);
 }
 .button-outline:hover {
-  background: var(--stone);
-  border-color: var(--forest);
+  color: var(--brown);
+  background: var(--paper);
+  border-color: var(--brown);
 }
 
-/* Paper button, for use on a Stone section. */
+/* Cream button, for use on the green hero. Hover turns it Sage. */
 .button-paper {
+  color: var(--brown);
   background: var(--paper);
   border-color: var(--paper);
 }
 .button-paper:hover {
+  color: var(--brown);
   background: var(--sage);
   border-color: var(--sage);
+}
+
+/* ---------- Waves ---------- */
+
+/* Wavy section edges. Add class "wavy-top" and/or "wavy-bottom" to a section.
+   A wave shape is drawn just outside the section, in the section's own
+   background color ("inherit"), so the edge ripples instead of being straight. */
+.wavy-top,
+.wavy-bottom {
+  position: relative;
+}
+.wavy-top::before,
+.wavy-bottom::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 48px;
+  background: inherit;
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath d='M0 24 C240 -8 480 -8 720 24 S1200 56 1440 24 V48 H0 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath d='M0 24 C240 -8 480 -8 720 24 S1200 56 1440 24 V48 H0 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.wavy-top::before {
+  bottom: calc(100% - 1px);   /* sits just above the section */
+}
+.wavy-bottom::after {
+  top: calc(100% - 1px);      /* hangs just below the section */
+  transform: scaleY(-1);      /* flipped so the wave is on the bottom edge */
 }
